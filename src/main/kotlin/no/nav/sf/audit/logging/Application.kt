@@ -9,7 +9,7 @@ import no.nav.sf.audit.logging.plugins.configureGson
 import no.nav.sf.audit.logging.salesforce.SalesforceClient
 import no.nav.sf.audit.logging.services.AuditLogPublisher
 import no.nav.sf.audit.logging.services.AuditLogSyncJobMonitor
-import no.nav.sf.audit.logging.token.NewAccessTokenHandler
+import no.nav.sf.audit.logging.token.DefaultAccessTokenHandler
 import org.http4k.core.HttpHandler
 import org.http4k.core.Method
 import org.http4k.core.Response
@@ -104,7 +104,7 @@ object Application : KoinComponent {
     }
 
     private val testAccessHandlerNew: HttpHandler = {
-        val newAccessTokenHandler = NewAccessTokenHandler()
-        Response(OK).body("Test access (new) successful: " + newAccessTokenHandler.testAccess())
+        val defaultAccessTokenHandler = DefaultAccessTokenHandler()
+        Response(OK).body("Test access (new) successful: " + defaultAccessTokenHandler.testAccess())
     }
 }
